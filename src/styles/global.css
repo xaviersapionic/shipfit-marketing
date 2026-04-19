@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Match the existing app's font stack so marketing and app feel like one brand. */
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-blueprint-bg text-blueprint-text;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-blueprint-text font-bold tracking-tight;
+    line-height: 1.2;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl font-semibold; }
+
+  a {
+    @apply text-blueprint-accent underline-offset-4 hover:text-blueprint-accent-hover;
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply max-w-3xl mx-auto px-6;
+  }
+
+  .container-wide {
+    @apply max-w-6xl mx-auto px-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blueprint-accent text-white font-semibold no-underline hover:bg-blueprint-accent-hover transition-colors;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg border border-blueprint-border text-blueprint-text font-semibold no-underline hover:bg-blueprint-surface-hover transition-colors;
+  }
+}

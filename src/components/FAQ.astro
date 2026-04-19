@@ -1,0 +1,32 @@
+---
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  items: FAQItem[];
+  heading?: string;
+}
+
+const { items, heading = 'Frequently asked questions' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="my-16">
+    <h2 class="mb-8">{heading}</h2>
+    <div class="space-y-6">
+      {items.map((item) => (
+        <details class="group rounded-lg border border-blueprint-border p-6 open:shadow-sm">
+          <summary class="cursor-pointer list-none font-semibold text-blueprint-text flex justify-between items-center">
+            <span>{item.question}</span>
+            <span class="text-blueprint-text-muted group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="mt-4 text-blueprint-text-secondary leading-relaxed">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

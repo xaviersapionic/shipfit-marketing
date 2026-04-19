@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FrameworkSteps from '../../components/FrameworkSteps.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import {
+  articleSchema,
+  howToSchema,
+  faqPageSchema,
+  breadcrumbSchema,
+  personSchema,
+  SITE_URL,
+} from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('framework');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const data = entry.data;
+const url = new URL(Astro.url.pathname, SITE_URL).toString();
+
+const extraSchema = [
+  personSchema(),
+  articleSchema({
+    url,
+    headline: data.title,
+    description: data.description,
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt,
+    image: data.ogImage,
+  }),
+  howToSchema({
+    name: data.frameworkName,
+    description: data.description,
+    steps: data.steps,
+  }),
+  breadcrumbSchema([
+    { name: 'ShipFit', url: SITE_URL },
+    { name: 'Frameworks', url: `${SITE_URL}/frameworks` },
+    { name: data.frameworkName, url },
+  ]),
+  ...(data.faq.length > 0 ? [faqPageSchema(data.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  ogImage={data.ogImage}
+  extraSchema={extraSchema}
+>
+  <article class="container-prose py-16">
+    <div class="text-sm text-blueprint-text-label uppercase tracking-wide mb-4">
+      Framework · {data.origin}
+    </div>
+    <h1>{data.title}</h1>
+    <p class="text-xl text-blueprint-text-secondary mt-6 leading-relaxed">
+      {data.description}
+    </p>
+
+    <section class="my-10 rounded-2xl border-l-4 border-blueprint-accent bg-blueprint-accent-glow p-6">
+      <div class="text-sm font-semibold text-blueprint-accent-text uppercase tracking-wide mb-2">
+        When to use
+      </div>
+      <p class="!mb-0 text-blueprint-text-secondary">{data.whenToUse}</p>
+    </section>
+
+    <h2 class="mt-16">How to apply {data.frameworkName}</h2>
+    <FrameworkSteps steps={data.steps} />
+
+    <div class="prose prose-lg max-w-none mt-12">
+      <Content />
+    </div>
+
+    {data.commonMistakes.length > 0 && (
+      <section class="my-12">
+        <h2>Common mistakes</h2>
+        <ul class="list-disc pl-6 space-y-2 text-blueprint-text-secondary">
+          {data.commonMistakes.map((m) => <li>{m}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="my-12 rounded-2xl border border-blueprint-border bg-blueprint-surface p-8">
+      <h2 class="!mt-0">How ShipFit operationalizes this</h2>
+      <p class="text-blueprint-text-secondary">{data.shipfitApplication}</p>
+    </section>
+
+    <FAQ items={data.faq} />
+    <CTABlock />
+  </article>
+</BaseLayout>

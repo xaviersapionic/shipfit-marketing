@@ -1,0 +1,21 @@
+---
+// Nav links back to the existing SPA's core pages at app.shipfit.ai.
+// Marketing site never owns /, /pricing, /about — those stay in the app.
+const appUrl = 'https://app.shipfit.ai';
+---
+
+<nav class="border-b border-blueprint-border-subtle bg-blueprint-surface">
+  <div class="container-wide flex items-center justify-between py-4">
+    <a href={appUrl} class="text-xl font-bold text-blueprint-text no-underline hover:text-blueprint-accent">
+      ShipFit
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm">
+      <a href="/frameworks" class="text-blueprint-text-secondary no-underline hover:text-blueprint-accent">Frameworks</a>
+      <a href={`${appUrl}/pricing`} class="text-blueprint-text-secondary no-underline hover:text-blueprint-accent">Pricing</a>
+      <a href={`${appUrl}/about`} class="text-blueprint-text-secondary no-underline hover:text-blueprint-accent">About</a>
+    </div>
+    <a href={`${appUrl}/register`} class="btn-primary text-sm px-4 py-2">
+      Start free
+    </a>
+  </div>
+</nav>

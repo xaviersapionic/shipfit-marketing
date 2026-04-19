@@ -1,0 +1,59 @@
+---
+import { SEO as AstroSEO } from 'astro-seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/og/default.png',
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://shipfit.ai';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+---
+
+<AstroSEO
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  noindex={noindex}
+  openGraph={{
+    basic: {
+      title,
+      type: 'website',
+      image: ogImageUrl,
+      url: canonicalUrl,
+    },
+    optional: {
+      description,
+      siteName: 'ShipFit',
+    },
+    image: {
+      width: 1200,
+      height: 630,
+      alt: title,
+    },
+  }}
+  twitter={{
+    card: 'summary_large_image',
+    site: '@shipfitai',
+    title,
+    description,
+    image: ogImageUrl,
+  }}
+  extend={{
+    meta: [
+      { name: 'theme-color', content: '#2563eb' },
+    ],
+  }}
+/>

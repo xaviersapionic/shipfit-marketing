@@ -1,0 +1,84 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import {
+  articleSchema,
+  faqPageSchema,
+  breadcrumbSchema,
+  softwareApplicationSchema,
+  SITE_URL,
+} from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('comparison', ({ data }) => data.kind === 'vs');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const data = entry.data;
+const url = new URL(Astro.url.pathname, SITE_URL).toString();
+
+const extraSchema = [
+  softwareApplicationSchema(),
+  articleSchema({
+    url,
+    headline: data.title,
+    description: data.description,
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt,
+    image: data.ogImage,
+  }),
+  breadcrumbSchema([
+    { name: 'ShipFit', url: SITE_URL },
+    { name: 'Comparisons', url: `${SITE_URL}/vs` },
+    { name: data.competitor, url },
+  ]),
+  ...(data.faq.length > 0 ? [faqPageSchema(data.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  ogImage={data.ogImage}
+  extraSchema={extraSchema}
+>
+  <article class="container-prose py-16">
+    <div class="text-sm text-blueprint-text-label uppercase tracking-wide mb-4">
+      ShipFit vs {data.competitor}
+    </div>
+    <h1>{data.title}</h1>
+    <p class="text-xl text-blueprint-text-secondary mt-6 leading-relaxed">
+      {data.verdict}
+    </p>
+
+    <ComparisonTable
+      competitor={data.competitor}
+      shipfitStrengths={data.shipfitStrengths}
+      shipfitWeaknesses={data.shipfitWeaknesses}
+      competitorStrengths={data.competitorStrengths}
+      competitorWeaknesses={data.competitorWeaknesses}
+    />
+
+    <div class="prose prose-lg max-w-none mt-12">
+      <Content />
+    </div>
+
+    {data.whenToUseCompetitor && (
+      <section class="my-12 rounded-2xl border border-blueprint-border-subtle bg-blueprint-charcoal p-6">
+        <h3 class="!mt-0 !text-xl">When {data.competitor} is the better choice</h3>
+        <p class="!mb-0 text-blueprint-text-secondary">{data.whenToUseCompetitor}</p>
+      </section>
+    )}
+
+    <FAQ items={data.faq} />
+    <CTABlock />
+  </article>
+</BaseLayout>

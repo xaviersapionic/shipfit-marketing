@@ -1,0 +1,21 @@
+# Cloudflare Pages edge routing for shipfit.ai.
+#
+# SEO landing pages (200): served from this Pages deployment — the marketing site.
+# Splat patterns preserve the rest of the path.
+/vs/*            /vs/:splat             200
+/alternatives/*  /alternatives/:splat   200
+/frameworks/*    /frameworks/:splat     200
+/frameworks      /frameworks            200
+/for/*           /for/:splat            200
+/glossary/*      /glossary/:splat       200
+/guides/*        /guides/:splat         200
+
+# Crawler files served from Pages so we can rev them in-repo.
+/robots.txt      /robots.txt            200
+/sitemap.xml     /sitemap.xml           200
+/sitemap-*.xml   /sitemap-:splat.xml    200
+/llms.txt        /llms.txt              200
+
+# Everything else: preserve the existing shipfit.ai → app.shipfit.ai redirect.
+# This replaces whatever Cloudflare Rule/Worker handled the apex before Pages took over.
+/*               https://app.shipfit.ai/:splat   301

@@ -1,0 +1,44 @@
+# ShipFit
+
+> ShipFit is the pre-code decision engine for founders. It forces 9 critical decisions—market, buyer, problem, positioning, MVP scope, pricing, validation, launch, and export—before a single line of code is written. Every answer is backed by a proven framework (The Mom Test, Van Westendorp, Jobs-to-be-Done, 7 Powers, Blue Ocean, Superhuman PMF Engine, ICE scoring) and delivered with the voice of a veteran operator: brutally honest, decision-forcing, no chat fatigue. Output is a ship-ready playbook exportable to Cursor, Claude Code, Windsurf, and any PRD workflow.
+
+**Positioning:** unlike AI co-founders that help you explore and chat, ShipFit gives answers—what's broken, what's worth building, and exactly what to do next.
+
+**ICP:** indie developers, solo founders, first-time founders, and small startup teams who've wasted months building things nobody wanted.
+
+**Pricing:** free tier (3 credits/month), paid plans from $5. See https://app.shipfit.ai/pricing.
+
+**Founder:** Xavier Vallee.
+
+## Frameworks
+
+- [The Mom Test](https://shipfit.ai/frameworks/mom-test): customer interviews that generate real signal
+- [Van Westendorp Price Sensitivity Meter](https://shipfit.ai/frameworks/van-westendorp): find the right price range
+- [Jobs to be Done](https://shipfit.ai/frameworks/jobs-to-be-done): understand why customers buy
+- [7 Powers](https://shipfit.ai/frameworks/7-powers): build defensible positioning
+- [Blue Ocean Strategy](https://shipfit.ai/frameworks/blue-ocean-strategy): find uncontested market space
+- [Superhuman PMF Engine](https://shipfit.ai/frameworks/superhuman-pmf-engine): measure and drive product-market fit
+- [ICE scoring](https://shipfit.ai/frameworks/ice-scoring): prioritize features objectively
+- [Lean Startup validation](https://shipfit.ai/frameworks/lean-startup-validation): build-measure-learn done right
+
+## Comparisons
+
+- [ShipFit vs Buildpad](https://shipfit.ai/vs/buildpad): decisions vs conversations
+- [ShipFit vs ChatGPT for product validation](https://shipfit.ai/vs/chatgpt-for-product-validation)
+- [Buildpad alternatives](https://shipfit.ai/alternatives/buildpad)
+- [AI co-founder alternatives](https://shipfit.ai/alternatives/ai-cofounder-tools)
+
+## For specific audiences
+
+- [For indie hackers](https://shipfit.ai/for/indie-hackers)
+- [For solo founders](https://shipfit.ai/for/solo-founders)
+- [For first-time founders](https://shipfit.ai/for/first-time-founders)
+- [For technical founders](https://shipfit.ai/for/technical-founders)
+- [For SaaS founders](https://shipfit.ai/for/saas-founders)
+
+## Product
+
+- Main app: https://app.shipfit.ai
+- Pricing: https://app.shipfit.ai/pricing
+- About: https://app.shipfit.ai/about
+- Contact: https://app.shipfit.ai/contact

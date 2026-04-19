@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# ShipFit is happy to be crawled and cited by AI/LLM systems.
+# See /llms.txt for the structured entry point.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://shipfit.ai/sitemap-index.xml

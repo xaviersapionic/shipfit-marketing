@@ -1,0 +1,38 @@
+---
+const appUrl = 'https://app.shipfit.ai';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-blueprint-border-subtle bg-blueprint-surface mt-24">
+  <div class="container-wide py-12 grid gap-8 md:grid-cols-4 text-sm">
+    <div class="md:col-span-2">
+      <div class="text-lg font-bold text-blueprint-text mb-2">ShipFit</div>
+      <p class="text-blueprint-text-secondary max-w-md">
+        The pre-code decision engine for founders. Kill bad ideas fast. Make good ideas win.
+      </p>
+    </div>
+    <div>
+      <div class="font-semibold text-blueprint-text mb-3">Learn</div>
+      <ul class="space-y-2 text-blueprint-text-secondary">
+        <li><a href="/frameworks" class="no-underline hover:text-blueprint-accent">Frameworks</a></li>
+        <li><a href={`${appUrl}/how-it-works`} class="no-underline hover:text-blueprint-accent">How it works</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-semibold text-blueprint-text mb-3">Product</div>
+      <ul class="space-y-2 text-blueprint-text-secondary">
+        <li><a href={appUrl} class="no-underline hover:text-blueprint-accent">App</a></li>
+        <li><a href={`${appUrl}/pricing`} class="no-underline hover:text-blueprint-accent">Pricing</a></li>
+        <li><a href={`${appUrl}/about`} class="no-underline hover:text-blueprint-accent">About</a></li>
+        <li><a href={`${appUrl}/contact`} class="no-underline hover:text-blueprint-accent">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container-wide border-t border-blueprint-border-subtle py-6 text-xs text-blueprint-text-muted flex justify-between">
+    <span>© {year} ShipFit. All rights reserved.</span>
+    <div class="flex gap-6">
+      <a href={`${appUrl}/privacy`} class="no-underline hover:text-blueprint-accent">Privacy</a>
+      <a href={`${appUrl}/terms`} class="no-underline hover:text-blueprint-accent">Terms</a>
+    </div>
+  </div>
+</footer>

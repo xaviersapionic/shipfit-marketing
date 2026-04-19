@@ -1,0 +1,28 @@
+---
+export interface Props {
+  headline?: string;
+  subhead?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  headline = 'Kill bad ideas fast. Make good ideas win.',
+  subhead = 'Brutal honesty. Proven frameworks. Decisions in 2 minutes.',
+  primaryLabel = 'Start free',
+  primaryHref = 'https://app.shipfit.ai/register',
+  secondaryLabel = 'See pricing',
+  secondaryHref = 'https://app.shipfit.ai/pricing',
+} = Astro.props;
+---
+
+<section class="my-16 rounded-2xl border border-blueprint-border bg-blueprint-surface p-10 text-center shadow-sm">
+  <h2 class="!mb-3">{headline}</h2>
+  <p class="text-lg text-blueprint-text-secondary mb-8 max-w-2xl mx-auto">{subhead}</p>
+  <div class="flex flex-wrap gap-3 justify-center">
+    <a href={primaryHref} class="btn-primary">{primaryLabel}</a>
+    <a href={secondaryHref} class="btn-secondary">{secondaryLabel}</a>
+  </div>
+</section>

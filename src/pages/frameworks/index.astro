@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import { breadcrumbSchema, SITE_URL } from '../../lib/schema';
+
+const frameworks = await getCollection('framework');
+frameworks.sort((a, b) => a.data.frameworkName.localeCompare(b.data.frameworkName));
+
+const extraSchema = [
+  breadcrumbSchema([
+    { name: 'ShipFit', url: SITE_URL },
+    { name: 'Frameworks', url: `${SITE_URL}/frameworks` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Product frameworks every founder should know — ShipFit"
+  description="The validation, pricing, positioning, and prioritization frameworks ShipFit is built on. Mom Test, Van Westendorp, Jobs-to-be-Done, 7 Powers, and more — each explained and operationalized."
+  extraSchema={extraSchema}
+>
+  <div class="container-wide py-16">
+    <div class="max-w-3xl mb-12">
+      <div class="text-sm text-blueprint-text-label uppercase tracking-wide mb-4">
+        Frameworks hub
+      </div>
+      <h1>The frameworks that separate shippers from dreamers</h1>
+      <p class="text-xl text-blueprint-text-secondary mt-6 leading-relaxed">
+        Every decision ShipFit forces is backed by a framework that's been proven across thousands of launches. Here's every one — what it is, when to use it, and how ShipFit operationalizes it.
+      </p>
+    </div>
+
+    {frameworks.length === 0 ? (
+      <p class="text-blueprint-text-muted">Framework pages coming soon.</p>
+    ) : (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {frameworks.map((fw) => (
+          <a
+            href={`/frameworks/${fw.slug}`}
+            class="block rounded-2xl border border-blueprint-border bg-blueprint-surface p-6 no-underline hover:border-blueprint-accent hover:shadow-md transition"
+          >
+            <h3 class="!text-xl !font-semibold !mt-0 !mb-2 text-blueprint-text">{fw.data.frameworkName}</h3>
+            <p class="text-sm text-blueprint-text-secondary !mb-0">{fw.data.description}</p>
+          </a>
+        ))}
+      </div>
+    )}
+
+    <CTABlock />
+  </div>
+</BaseLayout>

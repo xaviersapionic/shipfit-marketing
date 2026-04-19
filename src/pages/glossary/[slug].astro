@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import { articleSchema, breadcrumbSchema, SITE_URL } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('glossary');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const data = entry.data;
+const url = new URL(Astro.url.pathname, SITE_URL).toString();
+
+const extraSchema = [
+  articleSchema({
+    url,
+    headline: data.title,
+    description: data.description,
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt,
+    image: data.ogImage,
+  }),
+  breadcrumbSchema([
+    { name: 'ShipFit', url: SITE_URL },
+    { name: 'Glossary', url: `${SITE_URL}/glossary` },
+    { name: data.term, url },
+  ]),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  ogImage={data.ogImage}
+  extraSchema={extraSchema}
+>
+  <article class="container-prose py-16">
+    <div class="text-sm text-blueprint-text-label uppercase tracking-wide mb-4">Glossary</div>
+    <h1>{data.term}</h1>
+    <p class="text-xl text-blueprint-text-secondary mt-6 leading-relaxed">{data.shortDefinition}</p>
+
+    <div class="prose prose-lg max-w-none mt-12">
+      <Content />
+    </div>
+
+    {data.relatedTerms.length > 0 && (
+      <section class="my-12">
+        <h3>Related</h3>
+        <ul class="flex flex-wrap gap-2 list-none pl-0">
+          {data.relatedTerms.map((t) => (
+            <li>
+              <a
+                href={`/glossary/${t.toLowerCase().replace(/\s+/g, '-')}`}
+                class="inline-block rounded-full border border-blueprint-border px-3 py-1 text-sm no-underline text-blueprint-text-secondary hover:border-blueprint-accent hover:text-blueprint-accent"
+              >
+                {t}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <CTABlock />
+  </article>
+</BaseLayout>

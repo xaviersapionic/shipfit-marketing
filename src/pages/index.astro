@@ -1,0 +1,22 @@
+---
+// `/` always 301s to app.shipfit.ai via public/_redirects, so this page never renders
+// for end users. It's here as a safety net (if the redirect rule breaks for any reason,
+// visitors still get something coherent instead of a Cloudflare 404).
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="ShipFit — Kill bad ideas fast. Make good ideas win."
+  description="ShipFit is the pre-code decision engine for founders. Answer 9 critical questions, get brutally honest AI feedback, and export ship-ready playbooks."
+  noindex={true}
+>
+  <div class="container-prose py-24 text-center">
+    <h1>ShipFit</h1>
+    <p class="text-lg text-blueprint-text-secondary mt-6">
+      Redirecting you to the app…
+    </p>
+    <div class="mt-8">
+      <a href="https://app.shipfit.ai" class="btn-primary">Go to ShipFit</a>
+    </div>
+  </div>
+</BaseLayout>

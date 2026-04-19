@@ -1,0 +1,36 @@
+---
+export interface Props {
+  competitor: string;
+  shipfitStrengths: string[];
+  shipfitWeaknesses: string[];
+  competitorStrengths: string[];
+  competitorWeaknesses: string[];
+}
+
+const { competitor, shipfitStrengths, shipfitWeaknesses, competitorStrengths, competitorWeaknesses } = Astro.props;
+---
+
+<section class="my-12 grid gap-6 md:grid-cols-2">
+  <div class="rounded-2xl border border-blueprint-border p-6 bg-blueprint-surface">
+    <h3 class="!text-xl !font-bold mb-4">ShipFit</h3>
+    <div class="text-sm font-semibold text-blueprint-success mb-2">Strengths</div>
+    <ul class="list-disc pl-5 space-y-1 text-blueprint-text-secondary mb-6">
+      {shipfitStrengths.map((s) => <li>{s}</li>)}
+    </ul>
+    <div class="text-sm font-semibold text-blueprint-danger mb-2">Tradeoffs</div>
+    <ul class="list-disc pl-5 space-y-1 text-blueprint-text-secondary">
+      {shipfitWeaknesses.map((w) => <li>{w}</li>)}
+    </ul>
+  </div>
+  <div class="rounded-2xl border border-blueprint-border p-6 bg-blueprint-surface">
+    <h3 class="!text-xl !font-bold mb-4">{competitor}</h3>
+    <div class="text-sm font-semibold text-blueprint-success mb-2">Strengths</div>
+    <ul class="list-disc pl-5 space-y-1 text-blueprint-text-secondary mb-6">
+      {competitorStrengths.map((s) => <li>{s}</li>)}
+    </ul>
+    <div class="text-sm font-semibold text-blueprint-danger mb-2">Tradeoffs</div>
+    <ul class="list-disc pl-5 space-y-1 text-blueprint-text-secondary">
+      {competitorWeaknesses.map((w) => <li>{w}</li>)}
+    </ul>
+  </div>
+</section>
